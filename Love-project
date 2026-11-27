@@ -1,0 +1,81 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Website</title>
+
+<style>
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  font-family: Arial, sans-serif;
+  color: white;
+  background: linear-gradient(135deg, #ff758c, #ff7eb3);
+}
+
+.container {
+  padding: 20px;
+}
+
+button {
+  padding: 14px 30px;
+  border: none;
+  border-radius: 25px;
+  background: white;
+  color: #ff4081;
+  font-size: 18px;
+}
+
+.heart {
+  position: fixed;
+  bottom: -30px;
+  animation: float 5s linear forwards;
+  pointer-events: none;
+}
+
+@keyframes float {
+  to {
+    transform: translateY(-110vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container" id="screen">
+  <h1>❤️ Hello ❤️</h1>
+  <p>My website is coming...</p>
+  <button onclick="start()">Start</button>
+</div>
+
+<script>
+function start() {
+  document.getElementById("screen").innerHTML = `
+    <h1>Welcome! ❤️</h1>
+    <p>My website is working!</p>
+    <button onclick="location.reload()">Restart</button>
+  `;
+}
+
+setInterval(() => {
+  let heart = document.createElement("div");
+  heart.className = "heart";
+  heart.innerText = "❤️";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.fontSize = "25px";
+  document.body.appendChild(heart);
+
+  setTimeout(() => heart.remove(), 5000);
+}, 500);
+</script>
+
+</body>
+</html>
