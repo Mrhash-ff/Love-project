@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Love Project</title>
+
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  background: linear-gradient(135deg, #ff758c, #ff7eb3);
+  font-family: Arial, sans-serif;
+  color: white;
+  text-align: center;
+  overflow: hidden;
+}
+
+h1 {
+  font-size: 40px;
+}
+
+.heart {
+  font-size: 100px;
+  animation: beat 1s infinite;
+}
+
+p {
+  font-size: 20px;
+}
+
+button {
+  padding: 12px 25px;
+  border: none;
+  border-radius: 25px;
+  background: white;
+  color: #ff4f81;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+@keyframes beat {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.3); }
+  100% { transform: scale(1); }
+}
+</style>
+</head>
+
+<body>
+
+<h1>❤️ Love Project ❤️</h1>
+
+<div class="heart">💖</div>
+
+<p id="message">Welcome to my website!</p>
+
+<button onclick="changeMessage()">Click Me</button>
+
+<script>
+function changeMessage() {
+  document.getElementById("message").innerText =
+  "Spread kindness and happiness! ✨";
+}
+</script>
+
+</body>
+</html>
