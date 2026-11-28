@@ -1,9 +1,10 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Love Project</title>
+<title>AF | A Little Universe</title>
 
 <style>
 * {
@@ -12,130 +13,467 @@
   box-sizing: border-box;
 }
 
+:root {
+  --pink: #ff5c98;
+  --light: #ffd6e9;
+  --purple: #421338;
+}
+
 body {
-  height: 100vh;
+  min-height: 100vh;
   overflow: hidden;
+  font-family: "Segoe UI", Arial, sans-serif;
+  color: white;
+  background:
+    radial-gradient(circle at 20% 20%, #b52c75, transparent 40%),
+    radial-gradient(circle at 80% 80%, #632060, transparent 45%),
+    linear-gradient(135deg, #170b23, #4c163b, #190d29);
+}
+
+#particles {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.particle {
+  position: absolute;
+  bottom: -30px;
+  animation: rise linear forwards;
+  opacity: 0;
+  filter: drop-shadow(0 0 5px #ff8cbd);
+}
+
+@keyframes rise {
+  0% {
+    transform: translateY(0) rotate(0deg);
+    opacity: 0;
+  }
+  20% { opacity: .7; }
+  100% {
+    transform: translateY(-110vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+.screen {
+  position: fixed;
+  inset: 0;
   display: flex;
   justify-content: center;
   align-items: center;
-  font-family: Arial, sans-serif;
-  background: radial-gradient(circle, #300020, #080010);
-  color: white;
+  padding: 20px;
+  opacity: 0;
+  visibility: hidden;
+  transform: scale(.96);
+  transition: .6s ease;
 }
 
-.container {
+.screen.active {
+  opacity: 1;
+  visibility: visible;
+  transform: scale(1);
+}
+
+.card {
+  width: 100%;
+  max-width: 390px;
+  padding: 32px 24px;
   text-align: center;
-  z-index: 2;
-  padding: 20px;
+  border: 1px solid rgba(255,255,255,.2);
+  border-radius: 25px;
+  background: rgba(255,255,255,.08);
+  backdrop-filter: blur(16px);
+  box-shadow: 0 0 35px rgba(255,60,150,.15);
+}
+
+.small {
+  color: #ffd1e5;
+  font-size: 12px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
 }
 
 h1 {
-  font-size: 35px;
-  color: #ff9bd5;
-  text-shadow: 0 0 20px #ff0080;
+  font-size: 30px;
+  margin: 18px 0;
+  color: #ffd4e7;
+  text-shadow: 0 0 15px #ff55a1;
 }
 
-.heart {
-  font-size: 100px;
-  margin: 25px;
-  animation: pulse 1.5s infinite;
-  filter: drop-shadow(0 0 25px #ff0080);
+h2 {
+  font-size: 23px;
+  margin-bottom: 15px;
 }
 
 p {
-  font-size: 18px;
-  margin: 20px;
+  color: #f9dced;
+  line-height: 1.7;
+  margin: 12px 0;
 }
 
 button {
-  padding: 14px 30px;
-  border-radius: 30px;
-  border: 1px solid white;
-  background: #ff007f;
+  display: inline-block;
+  margin: 12px 5px;
+  padding: 13px 26px;
+  border: 1px solid rgba(255,255,255,.25);
+  border-radius: 50px;
+  background: linear-gradient(135deg, #ff6ba8, #ff3985);
   color: white;
-  font-size: 16px;
-  box-shadow: 0 0 20px #ff007f;
+  font-size: 15px;
+  font-weight: bold;
   cursor: pointer;
+  box-shadow: 0 0 20px rgba(255,60,140,.35);
+  transition: .3s;
+}
+
+button:hover {
+  transform: translateY(-3px);
 }
 
 button:active {
-  transform: scale(0.95);
+  transform: scale(.95);
 }
 
-#message {
-  color: #ffb6e6;
-  min-height: 50px;
+.secondary {
+  background: rgba(255,255,255,.1);
+  box-shadow: none;
 }
 
-.floating {
-  position: absolute;
-  bottom: -50px;
-  animation: floatUp linear infinite;
-  opacity: 0.6;
+.icon {
+  font-size: 70px;
+  margin: 18px 0;
+  animation: pulse 2s infinite;
 }
 
 @keyframes pulse {
-  0%, 100% { transform: scale(1); }
-  50% { transform: scale(1.2); }
+  0%,100% { transform: scale(1); }
+  50% { transform: scale(1.12); }
 }
 
-@keyframes floatUp {
-  from {
-    transform: translateY(0);
-    opacity: 0;
-  }
-  20% {
-    opacity: 0.7;
-  }
-  to {
-    transform: translateY(-110vh);
-    opacity: 0;
-  }
+.bar {
+  width: 100%;
+  height: 6px;
+  border-radius: 20px;
+  overflow: hidden;
+  background: rgba(255,255,255,.12);
+  margin: 25px 0;
+}
+
+.fill {
+  width: 0%;
+  height: 100%;
+  background: linear-gradient(90deg, #ff6ba8, #ffd1e5);
+  box-shadow: 0 0 15px pink;
+  transition: width .4s;
+}
+
+.loader {
+  width: 65px;
+  height: 65px;
+  margin: 20px auto;
+  border: 3px solid rgba(255,255,255,.15);
+  border-top-color: #ff82b9;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.vinyl {
+  width: 160px;
+  height: 160px;
+  margin: 25px auto;
+  border-radius: 50%;
+  background:
+    repeating-radial-gradient(circle,
+      #15131c 0px,
+      #29232e 3px,
+      #15131c 6px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-shadow: 0 0 35px #ff5c98;
+  animation: spin 5s linear infinite;
+}
+
+.vinyl-center {
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #ffb6d7, #ff3d91);
+  border: 4px solid #271625;
+}
+
+.stats {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin: 20px 0;
+}
+
+.stat {
+  flex: 1;
+  padding: 14px 5px;
+  background: rgba(255,255,255,.08);
+  border: 1px solid rgba(255,255,255,.12);
+  border-radius: 15px;
+}
+
+.stat strong {
+  display: block;
+  font-size: 20px;
+  color: #ffb5d5;
+}
+
+.stat span {
+  font-size: 11px;
+  color: #f8d7e9;
+}
+
+.footer {
+  margin-top: 22px;
+  font-size: 11px;
+  color: #dcb8cf;
+}
+
+#toast {
+  position: fixed;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #ff4d94;
+  padding: 12px 20px;
+  border-radius: 30px;
+  font-size: 13px;
+  opacity: 0;
+  transition: .4s;
+  z-index: 20;
+}
+
+#toast.show {
+  opacity: 1;
+}
+
+@media (max-width: 380px) {
+  h1 { font-size: 26px; }
+  .card { padding: 26px 18px; }
+  button { padding: 12px 22px; }
 }
 </style>
 </head>
 
 <body>
 
-<div class="container">
-  <h1>✨ Love Project ✨</h1>
+<div id="particles"></div>
+<div id="toast"></div>
 
-  <div class="heart">💖</div>
+<!-- SCREEN 1 -->
+<section class="screen active" id="s1">
+  <div class="card">
+    <div class="small">Welcome to</div>
+    <h1>AF Universe ✨</h1>
+    <div class="icon">💗</div>
+    <p>A little digital world of creativity, surprises and happiness.</p>
+    <button onclick="nextScreen('s2')">Start Journey ✨</button>
+    <div class="footer">Made with imagination</div>
+  </div>
+</section>
 
-  <p id="message">A little world of happiness...</p>
+<!-- SCREEN 2 -->
+<section class="screen" id="s2">
+  <div class="card">
+    <div class="small">AF presents</div>
+    <h1>A Little Surprise</h1>
+    <div class="icon">🌸</div>
+    <p>Ready to explore a little interactive experience?</p>
+    <button onclick="nextScreen('s3')">Let's Go 💫</button>
+  </div>
+</section>
 
-  <button onclick="showMessage()">Click Here ✨</button>
-</div>
+<!-- SCREEN 3 -->
+<section class="screen" id="s3">
+  <div class="card">
+    <div class="small">Question 01</div>
+    <h2>Choose your vibe ✨</h2>
+    <p>What makes a day special?</p>
+    <button onclick="choose('Sunshine ☀️')">Sunshine ☀️</button>
+    <button class="secondary" onclick="choose('Music 🎵')">Music 🎵</button>
+    <button class="secondary" onclick="choose('Little surprises 🌸')">Little surprises 🌸</button>
+    <div class="bar"><div class="fill" id="progress"></div></div>
+  </div>
+</section>
+
+<!-- SCREEN 4 -->
+<section class="screen" id="s4">
+  <div class="card">
+    <div class="small">AF experience</div>
+    <h1>Searching...</h1>
+    <div class="loader"></div>
+    <p id="searchText">Searching for something magical ✨</p>
+    <div class="bar">
+      <div class="fill" id="searchFill"></div>
+    </div>
+  </div>
+</section>
+
+<!-- SCREEN 5 -->
+<section class="screen" id="s5">
+  <div class="card">
+    <div class="small">Result found</div>
+    <h1>✨ A little magic ✨</h1>
+    <div class="icon">💖</div>
+    <p id="resultText">Something beautiful is always worth discovering.</p>
+    <button onclick="nextScreen('s6')">Continue 🌸</button>
+  </div>
+</section>
+
+<!-- SCREEN 6 -->
+<section class="screen" id="s6">
+  <div class="card">
+    <div class="small">AF music visual</div>
+    <h1>Sound of the Moment 🎵</h1>
+    <div class="vinyl">
+      <div class="vinyl-center"></div>
+    </div>
+    <p>Let the moment be filled with good vibes.</p>
+    <button onclick="nextScreen('s7')">Next ✨</button>
+  </div>
+</section>
+
+<!-- SCREEN 7 -->
+<section class="screen" id="s7">
+  <div class="card">
+    <div class="small">Final experience</div>
+    <h1>Welcome to AF 💗</h1>
+    <p>Small moments, new ideas and beautiful memories.</p>
+
+    <div class="stats">
+      <div class="stat">
+        <strong>∞</strong>
+        <span>Ideas</span>
+      </div>
+      <div class="stat">
+        <strong>✨</strong>
+        <span>Magic</span>
+      </div>
+      <div class="stat">
+        <strong>AF</strong>
+        <span>Universe</span>
+      </div>
+    </div>
+
+    <div class="icon">🌷</div>
+    <button onclick="restart()">Restart ↻</button>
+    <button class="secondary" onclick="share()">Share ↗</button>
+
+    <div class="footer">
+      Created with ❤️ by AF
+    </div>
+  </div>
+</section>
 
 <script>
-const messages = [
-  "Spread kindness everywhere ❤️",
-  "Make every day a little brighter ✨",
-  "Keep smiling 😊",
-  "Believe in beautiful things 🌸",
-  "Create something amazing 🚀"
-];
+function nextScreen(id) {
+  document.querySelectorAll(".screen").forEach(screen => {
+    screen.classList.remove("active");
+  });
 
-function showMessage() {
-  const random = Math.floor(Math.random() * messages.length);
-  document.getElementById("message").innerText = messages[random];
+  document.getElementById(id).classList.add("active");
+
+  if (id === "s4") startSearch();
 }
 
-function createHeart() {
-  const heart = document.createElement("div");
-  heart.className = "floating";
-  heart.innerHTML = "💗";
+function choose(value) {
+  document.getElementById("progress").style.width = "100%";
+  document.getElementById("resultText").innerText =
+    "Your choice: " + value + ". Keep discovering beautiful things!";
 
-  heart.style.left = Math.random() * 100 + "vw";
-  heart.style.fontSize = (15 + Math.random() * 30) + "px";
-  heart.style.animationDuration = (4 + Math.random() * 5) + "s";
-
-  document.body.appendChild(heart);
-
-  setTimeout(() => heart.remove(), 9000);
+  nextScreen("s4");
 }
 
-setInterval(createHeart, 500);
+function startSearch() {
+  const fill = document.getElementById("searchFill");
+  const text = document.getElementById("searchText");
+
+  fill.style.width = "0%";
+  text.innerText = "Searching for something magical ✨";
+
+  let progress = 0;
+
+  const interval = setInterval(() => {
+    progress += 5;
+    fill.style.width = progress + "%";
+
+    if (progress === 30) {
+      text.innerText = "Collecting good vibes...";
+    }
+
+    if (progress === 60) {
+      text.innerText = "Creating a little magic...";
+    }
+
+    if (progress >= 100) {
+      clearInterval(interval);
+      text.innerText = "Found something special! 💖";
+
+      setTimeout(() => nextScreen("s5"), 900);
+    }
+  }, 100);
+}
+
+function restart() {
+  document.getElementById("progress").style.width = "0%";
+  nextScreen("s1");
+}
+
+function share() {
+  const url = window.location.href;
+
+  if (navigator.share) {
+    navigator.share({
+      title: "AF Universe",
+      text: "Explore this little AF experience!",
+      url: url
+    }).catch(() => {});
+  } else {
+    navigator.clipboard.writeText(url)
+      .then(() => showToast("Link copied! ✨"))
+      .catch(() => showToast("Copy this link from your browser."));
+  }
+}
+
+function showToast(message) {
+  const toast = document.getElementById("toast");
+  toast.textContent = message;
+  toast.classList.add("show");
+
+  setTimeout(() => toast.classList.remove("show"), 2000);
+}
+
+// Floating particles
+function createParticle() {
+  const particle = document.createElement("div");
+  particle.className = "particle";
+
+  const symbols = ["💗", "✨", "🌸", "💕", "✦"];
+  particle.textContent = symbols[
+    Math.floor(Math.random() * symbols.length)
+  ];
+
+  particle.style.left = Math.random() * 100 + "vw";
+  particle.style.fontSize = (12 + Math.random() * 22) + "px";
+  particle.style.animationDuration = (5 + Math.random() * 6) + "s";
+
+  document.getElementById("particles").appendChild(particle);
+
+  setTimeout(() => particle.remove(), 11000);
+}
+
+setInterval(createParticle, 400);
 </script>
 
 </body>
