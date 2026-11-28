@@ -3,79 +3,505 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>My Website</title>
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>AF | A Little Story</title>
 
 <style>
-body {
-  margin: 0;
-  min-height: 100vh;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  text-align: center;
-  font-family: Arial, sans-serif;
-  color: white;
-  background: linear-gradient(135deg, #ff758c, #ff7eb3);
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  min-height:100vh;
+  overflow:hidden;
+  font-family:Arial,sans-serif;
+  color:white;
+  background:
+    radial-gradient(circle at 20% 20%,#b64b81,transparent 45%),
+    radial-gradient(circle at 80% 70%,#872b6d,transparent 45%),
+    linear-gradient(135deg,#260d30,#641d50,#300d35);
 }
-
-.container {
-  padding: 20px;
+#particles{position:fixed;inset:0;overflow:hidden;pointer-events:none}
+.p{
+  position:absolute;bottom:-40px;
+  animation:up linear forwards;opacity:0;
 }
-
-button {
-  padding: 14px 30px;
-  border: none;
-  border-radius: 25px;
-  background: white;
-  color: #ff4081;
-  font-size: 18px;
+@keyframes up{
+  20%{opacity:.8}
+  100%{transform:translateY(-110vh) rotate(360deg);opacity:0}
 }
-
-.heart {
-  position: fixed;
-  bottom: -30px;
-  animation: float 5s linear forwards;
-  pointer-events: none;
+.screen{
+  position:fixed;inset:0;
+  display:flex;align-items:center;justify-content:center;
+  padding:15px;
+  opacity:0;visibility:hidden;transform:scale(.96);
+  transition:.5s;
 }
-
-@keyframes float {
-  to {
-    transform: translateY(-110vh) rotate(360deg);
-    opacity: 0;
-  }
+.screen.active{opacity:1;visibility:visible;transform:scale(1)}
+.card{
+  width:100%;max-width:420px;
+  max-height:94vh;overflow:auto;
+  padding:30px 22px;
+  border-radius:26px;
+  text-align:center;
+  background:rgba(255,255,255,.10);
+  border:1px solid rgba(255,255,255,.20);
+  backdrop-filter:blur(12px);
+  box-shadow:0 0 35px rgba(255,70,160,.18);
+}
+.white{
+  background:#fff0f5;
+  color:#693c50;
+  border-radius:28px;
+  border:0;
+  box-shadow:0 15px 45px rgba(255,80,140,.12);
+}
+h1{
+  font-size:27px;
+  margin:18px 0;
+  color:#ffc9e2;
+  text-shadow:0 0 15px #ff70b5;
+}
+.white h1,.white .script{color:#e76b8e;text-shadow:none}
+h2{font-size:22px;margin:16px 0}
+p{line-height:1.7;margin:15px 0}
+.script{
+  font-family:cursive;
+  font-style:italic;
+  font-size:34px;
+  color:#ffb4d8;
+  margin:15px 0 30px;
+}
+.small{
+  letter-spacing:4px;font-size:11px;
+  text-transform:uppercase;opacity:.8
+}
+button{
+  padding:13px 25px;
+  margin:8px 5px;
+  border:0;border-radius:50px;
+  background:linear-gradient(135deg,#ff70a7,#ff477c);
+  color:white;font-size:15px;
+  cursor:pointer;
+  box-shadow:0 0 20px rgba(255,70,150,.25);
+  transition:.25s;
+}
+button:active{transform:scale(.94)}
+.secondary{
+  background:rgba(255,255,255,.13);
+  border:1px solid rgba(255,255,255,.2);
+  box-shadow:none;
+}
+.white button{box-shadow:0 8px 20px rgba(230,90,140,.18)}
+.heart{
+  font-size:70px;
+  margin:18px;
+  animation:beat 1.5s infinite;
+}
+@keyframes beat{50%{transform:scale(1.14)}}
+.bar{
+  width:100%;height:7px;
+  border-radius:20px;
+  background:rgba(255,255,255,.15);
+  overflow:hidden;margin:20px 0;
+}
+.fill{
+  height:100%;width:0;
+  background:linear-gradient(90deg,#ff77b4,#ffd0e7);
+  box-shadow:0 0 15px pink;
+  transition:width .2s;
+}
+.loader{
+  width:60px;height:60px;margin:25px auto;
+  border:3px solid rgba(255,255,255,.15);
+  border-top-color:#ff85c1;
+  border-radius:50%;
+  animation:spin 1s linear infinite;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+.counts{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:10px;margin:20px 0;
+}
+.box{
+  padding:16px 6px;
+  background:rgba(255,255,255,.10);
+  border:1px solid rgba(255,255,255,.15);
+  border-radius:16px;
+}
+.box strong{display:block;font-size:25px;color:#ffd0e5}
+.box small{font-size:10px;letter-spacing:2px}
+.vinyl{
+  width:170px;height:170px;margin:25px auto;
+  border-radius:50%;
+  background:repeating-radial-gradient(circle,#251323 0px,#351d30 4px,#17101d 8px);
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 0 30px #ff4c9e;
+  animation:spin 7s linear infinite;
+}
+.center{
+  width:50px;height:50px;border-radius:50%;
+  background:radial-gradient(circle,#ffc5e4,#ff3d90);
+  border:5px solid #271526;
+}
+.envelope{
+  width:230px;height:150px;
+  margin:30px auto;
+  position:relative;
+  border-radius:10px;
+  background:#ffd8e8;
+  cursor:pointer;
+  box-shadow:0 0 25px rgba(255,90,150,.2);
+  display:flex;align-items:center;justify-content:center;
+  font-size:65px;
+}
+.dots{display:flex;justify-content:center;gap:10px;margin:25px}
+.dot{width:12px;height:12px;border-radius:50%;background:#a75b87;opacity:.6}
+.dot.active{width:35px;border-radius:20px;opacity:1;background:#ff79b4}
+.footer{font-size:11px;opacity:.65;margin-top:20px}
+@media(max-height:650px){
+  .card{padding:20px;max-height:96vh}
+  .script{margin:10px;font-size:29px}
+  .heart{font-size:55px;margin:10px}
+  .vinyl{width:130px;height:130px}
+  button{padding:11px 20px}
 }
 </style>
 </head>
 
 <body>
+<div id="particles"></div>
 
-<div class="container" id="screen">
-  <h1>❤️ Hello ❤️</h1>
-  <p>My website is coming...</p>
-  <button onclick="start()">Start</button>
+<!-- 1: INITIALIZATION -->
+<section class="screen active" id="s1">
+<div class="card">
+  <div class="small">AF presents</div>
+  <h1>Initializing AF...</h1>
+  <div class="loader"></div>
+  <div class="bar"><div class="fill" id="initFill"></div></div>
+  <p id="initText">Preparing experience...</p>
 </div>
+</section>
+
+<!-- 2: SEARCH -->
+<section class="screen" id="s2">
+<div class="card">
+  <div class="small">AF system</div>
+  <h2>Searching for something special...</h2>
+  <div class="bar"><div class="fill" id="searchFill"></div></div>
+  <p id="searchPercent">0%</p>
+</div>
+</section>
+
+<!-- 3: RESULT -->
+<section class="screen" id="s3">
+<div class="card">
+  <h1>Found 1 Result ✨</h1>
+  <div class="heart">💗</div>
+  <p>A little surprise is ready.</p>
+  <button onclick="go('s4')">Continue</button>
+</div>
+</section>
+
+<!-- 4: INVITATION -->
+<section class="screen" id="s4">
+<div class="card">
+  <h1>Join the AF experience?</h1>
+  <div class="heart">💖</div>
+  <div class="buttons">
+    <button onclick="go('s5')">YES ✨</button>
+    <button class="secondary" onclick="go('s5')">MAYBE 🌸</button>
+  </div>
+</div>
+</section>
+
+<!-- 5: COUNTDOWN -->
+<section class="screen" id="s5">
+<div class="card">
+  <div class="small">Welcome to our story ✨</div>
+  <h1>AF Universe</h1>
+  <div class="counts">
+    <div class="box"><strong>00</strong><small>DAYS</small></div>
+    <div class="box"><strong>00</strong><small>HOURS</small></div>
+    <div class="box"><strong id="minutes">04</strong><small>MINUTES</small></div>
+  </div>
+  <div class="box" style="margin:auto;width:120px">
+    <strong id="seconds">59</strong><small>SECONDS</small>
+  </div>
+  <p style="font-family:cursive;font-style:italic">
+    Every great idea starts with a little spark ✨
+  </p>
+  <button onclick="go('s6')">Welcome to AF 🌸</button>
+</div>
+</section>
+
+<!-- 6: MESSAGE 1 -->
+<section class="screen" id="s6">
+<div class="card white">
+  <div class="script">For you</div>
+  <p>
+    Hey...<br><br>
+    Pata hai... kabhi kabhi<br>
+    simple si baatein bhi<br>
+    kaafi special hoti hain.<br><br>
+    Aaj ek chhota sa surprise<br>
+    share karna tha ✨
+  </p>
+  <button onclick="go('s7')">Next</button>
+</div>
+</section>
+
+<!-- 7: MESSAGE 2 -->
+<section class="screen" id="s7">
+<div class="card white">
+  <div class="script">For you</div>
+  <p>
+    Jab bhi koi achha moment<br>
+    milta hai...<br><br>
+    Mera mood automatically<br>
+    better ho jata hai.<br><br>
+    Small things matter 🌸
+  </p>
+  <button onclick="go('s8')">Next</button>
+</div>
+</section>
+
+<!-- 8: MESSAGE 3 -->
+<section class="screen" id="s8">
+<div class="card white">
+  <div class="script">For you</div>
+  <p>
+    Messages aur little surprises...<br><br>
+    Kabhi kabhi ek simple<br>
+    conversation bhi din ko<br>
+    brighter bana deti hai ✨
+  </p>
+  <button onclick="go('s9')">Next</button>
+</div>
+</section>
+
+<!-- 9: MUSIC VISUAL -->
+<section class="screen" id="s9">
+<div class="card">
+  <div class="small">AF Music</div>
+  <div class="vinyl"><div class="center"></div></div>
+  <h2>Music & Good Vibes</h2>
+  <p>Enjoy this little visual moment.</p>
+  <div class="bar"><div class="fill" id="musicFill"></div></div>
+  <button onclick="musicToggle()" id="musicBtn">▶ Visual Play</button>
+  <button onclick="go('s10')">Next</button>
+</div>
+</section>
+
+<!-- 10: LETTER -->
+<section class="screen" id="s10">
+<div class="card">
+  <div class="small">A little note</div>
+  <h1>A Letter Arrived ✉️</h1>
+  <div class="envelope" onclick="go('s11')">💌</div>
+  <p>Tap the envelope to open it.</p>
+</div>
+</section>
+
+<!-- 11: LETTER CONTENT -->
+<section class="screen" id="s11">
+<div class="card white">
+  <div class="script">A little note</div>
+  <p>
+    Keep learning.<br><br>
+    Keep creating new things.<br><br>
+    Stay curious and never stop<br>
+    exploring your ideas.<br><br>
+    The best things often start<br>
+    with a simple step. 🌷
+  </p>
+  <button onclick="go('s12')">Next</button>
+</div>
+</section>
+
+<!-- 12: WELCOME -->
+<section class="screen" id="s12">
+<div class="card">
+  <h1>Yayyyyy ✨</h1>
+  <p>
+    A little digital world of<br>
+    creativity and good vibes.
+  </p>
+  <div class="heart">🌸</div>
+  <button onclick="go('s13')">Explore AF</button>
+</div>
+</section>
+
+<!-- 13: COFFEE -->
+<section class="screen" id="s13">
+<div class="card">
+  <div class="heart">💗</div>
+  <h2>Hangout sometime?</h2>
+  <div class="buttons">
+    <button onclick="response('Sounds fun! ☕')">YES</button>
+    <button class="secondary" onclick="response('Of course! ✨')">OF COURSE</button>
+  </div>
+  <div class="dots">
+    <div class="dot active"></div>
+    <div class="dot"></div>
+    <div class="dot"></div>
+  </div>
+</div>
+</section>
+
+<!-- 14: FINAL -->
+<section class="screen" id="s14">
+<div class="card">
+  <div class="small">AF</div>
+  <h1 id="finalText">Thanks for exploring!</h1>
+  <div class="heart">💖</div>
+  <p>Hope you enjoyed this little experience.</p>
+  <button onclick="go('s1')">Replay ↻</button>
+  <button class="secondary" onclick="share()">Share ↗</button>
+  <div class="footer">Created with imagination ✨</div>
+</div>
+</section>
 
 <script>
-function start() {
-  document.getElementById("screen").innerHTML = `
-    <h1>Welcome! ❤️</h1>
-    <p>My website is working!</p>
-    <button onclick="location.reload()">Restart</button>
-  `;
+function go(id){
+  document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));
+  document.getElementById(id).classList.add("active");
+
+  if(id==="s2")searchAnimation();
+  if(id==="s5")startCountdown();
 }
 
-setInterval(() => {
-  let heart = document.createElement("div");
-  heart.className = "heart";
-  heart.innerText = "❤️";
-  heart.style.left = Math.random() * 100 + "vw";
-  heart.style.fontSize = "25px";
-  document.body.appendChild(heart);
+// Initialization
+let initStarted=false;
 
-  setTimeout(() => heart.remove(), 5000);
-}, 500);
+function initAnimation(){
+  if(initStarted)return;
+  initStarted=true;
+
+  let n=0;
+  const fill=document.getElementById("initFill");
+  const text=document.getElementById("initText");
+
+  const msgs=[
+    "Preparing experience...",
+    "Loading particles...",
+    "Creating a little magic...",
+    "Ready!"
+  ];
+
+  const t=setInterval(()=>{
+    n+=2;
+    fill.style.width=n+"%";
+    text.innerText=msgs[Math.min(3,Math.floor(n/30))];
+
+    if(n>=100){
+      clearInterval(t);
+      setTimeout(()=>go("s2"),500);
+    }
+  },60);
+}
+initAnimation();
+
+// Search
+function searchAnimation(){
+  let n=0;
+  const fill=document.getElementById("searchFill");
+  const label=document.getElementById("searchPercent");
+
+  fill.style.width="0%";
+  const t=setInterval(()=>{
+    n+=2;
+    fill.style.width=n+"%";
+    label.innerText=n+"%";
+
+    if(n>=100){
+      clearInterval(t);
+      setTimeout(()=>go("s3"),500);
+    }
+  },50);
+}
+
+// Countdown
+let countStarted=false;
+let countdown=239;
+
+function startCountdown(){
+  if(countStarted)return;
+  countStarted=true;
+
+  setInterval(()=>{
+    if(countdown<=0)return;
+    countdown--;
+
+    document.getElementById("minutes").innerText=
+      String(Math.floor(countdown/60)).padStart(2,"0");
+
+    document.getElementById("seconds").innerText=
+      String(countdown%60).padStart(2,"0");
+  },1000);
+}
+
+// Music visual only
+let playing=false;
+let musicProgress=0;
+let musicInterval=null;
+
+function musicToggle(){
+  const btn=document.getElementById("musicBtn");
+  const fill=document.getElementById("musicFill");
+
+  if(!playing){
+    playing=true;
+    btn.innerText="⏸ Visual Pause";
+
+    musicInterval=setInterval(()=>{
+      musicProgress+=1;
+      fill.style.width=musicProgress+"%";
+
+      if(musicProgress>=100){
+        musicProgress=0;
+        fill.style.width="0%";
+      }
+    },400);
+  }else{
+    playing=false;
+    btn.innerText="▶ Visual Play";
+    clearInterval(musicInterval);
+  }
+}
+
+// Response
+function response(text){
+  document.getElementById("finalText").innerText=text;
+  go("s14");
+}
+
+// Share
+function share(){
+  if(navigator.share){
+    navigator.share({
+      title:"AF Universe",
+      text:"Explore this little AF experience!",
+      url:location.href
+    }).catch(()=>{});
+  }else{
+    prompt("Copy link:",location.href);
+  }
+}
+
+// Floating particles
+const symbols=["💗","✨","🌸","💕","✦"];
+
+function createParticle(){
+  const p=document.createElement("div");
+  p.className="p";
+  p.innerText=symbols[Math.floor(Math.random()*symbols.length)];
+  p.style.left=Math.random()*100+"vw";
+  p.style.fontSize=(12+Math.random()*25)+"px";
+  p.style.animationDuration=(5+Math.random()*6)+"s";
+
+  document.getElementById("particles").appendChild(p);
+  setTimeout(()=>p.remove(),11000);
+}
+
+setInterval(createParticle,350);
 </script>
-
 </body>
 </html>
